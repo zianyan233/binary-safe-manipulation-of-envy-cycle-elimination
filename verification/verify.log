@@ -1,0 +1,15 @@
+prefix n=3 m=3 all 24 maps, all first agents: tests=9216
+prefix n=2 m=5 fixed orders and outgoing priority: tests=128
+prefix n=3 m=4 fixed orders and outgoing priority: tests=2048
+prefix n=4 m=3 fixed orders and outgoing priority: tests=5120
+Binary suffix checks:
+n=2 m=2 alphabet=0..2 modes=4 tests=36 strict=36 forks=0
+n=2 m=5 alphabet=0..2 modes=5 tests=1215 strict=1200 forks=0
+n=3 m=2 alphabet=0..2 modes=4 tests=324 strict=216 forks=0
+n=3 m=3 alphabet=0..2 modes=6 tests=4374 strict=4050 forks=0
+n=3 m=4 alphabet=0..1 modes=6 tests=1536 strict=1265 forks=14
+n=4 m=3 alphabet=0..1 modes=7 tests=3584 strict=2384 forks=4
+n=4 m=4 alphabet=0..1 modes=7 tests=28672 strict=27736 forks=819
+two-good exception n=2 comparisons=2916
+two-good exception n=3 comparisons=78732
+All finite checks passed.

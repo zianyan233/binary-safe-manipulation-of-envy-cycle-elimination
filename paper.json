@@ -1,0 +1,19 @@
+{
+  "title": "The RAT-Degree of Envy-Cycle Elimination",
+  "status": "preprint",
+  "date": "2026-12-28",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean checks nine conditional lemmas on source sets, retention, acyclic priority, induction and safe gains. Python enumerates small additive profiles, all legal rotations, all stationary source maps for three agents with three goods, and two-good exceptions. The paper proves the allocation invariants, witness constructions, timing cases and general theorems. The mechanism and full results are not formalized in Lean.",
+  "problemSources": [
+    {
+      "label": "Eden Hartman, Erel Segal-Halevi and Biaoshuai Tao, ACM EC 2025, extended version, Open Question 5.2, page 11",
+      "url": "https://arxiv.org/pdf/2502.18805v3"
+    }
+  ]
+}

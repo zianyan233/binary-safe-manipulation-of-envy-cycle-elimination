@@ -1,0 +1,10 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'ECE.firstSources' does not depend on any axioms
+'ECE.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECE.keepTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECE.otherSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECE.lastExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECE.emptySource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECE.staysEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECE.forcedOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECE.safeGain' depends on axioms: [propext, Classical.choice, Quot.sound]

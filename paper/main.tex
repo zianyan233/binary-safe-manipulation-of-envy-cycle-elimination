@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in,letterpaper]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rat}{d_{\mathrm{RAT}}}
+\newcommand{\set}[1]{\{#1\}}
+\title{The RAT-Degree of Envy-Cycle Elimination}
+\author{Yuanhongde Wang}
+\date{Independent preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+With fixed item and agent orders, envy-cycle elimination has RAT-degree
+zero whenever there are at least two agents and two goods. An agent who
+values only the second good can force its receipt and retention by
+reporting positive value also for the first. This answers Open Question
+5.2 of Hartman, Segal-Halevi and Tao for the standard rule. We allow
+any stationary choice from the source set, distinguish two conventions
+for the last rotation phase, and show why a separately specified first
+recipient can change the answer. All witnesses are binary.
+\end{abstract}
+
+\section{Which rule is being measured?}
+Hartman, Segal-Halevi and Tao \cite[Definitions 3.1--3.4 and Section 5]{hst}
+consider $n$ agents $N$ and $m$ goods $g_1,\ldots,g_m$. True values and
+reports are nonnegative additive vectors, with zeros and ties allowed.
+Write $u_i(b,x)$ for the true value obtained by agent $i$ reporting $b$
+against the other reports $x$. For degree zero it is necessary and sufficient
+that some true type $v$ and fixed alternative $b$ satisfy
+\[
+  u_i(b,x)\ge u_i(v,x)\quad\text{for all }x,
+  \qquad u_i(b,x)>u_i(v,x)\quad\text{for some }x.
+\]
+In general $\rat$ is the least number of other reports one can fix to
+obtain these conditions over the remaining reports, or $n$ if none suffice.
+
+Open Question 5.2 \cite[p.~11]{hst} names the algorithm of Lipton et
+al.\ \cite[Lemma 2.2 and proof of Theorem 2.1]{lms}, without specifying
+source ties. Starting from empty bundles, add goods in a fixed order.
+Before each addition, draw $i\to j$ if $i$ strictly prefers $j$'s bundle
+to her own by her report. While there is a directed cycle, give each
+participant her successor's bundle simultaneously and recompute the graph.
+Each rotation strictly improves every participant's reported value and
+leaves others unchanged, so finiteness gives termination. Give the next
+good to a source (an agent of indegree zero). This is the timing in
+\cite{lms}; we also consider an extra cleanup to acyclicity after the
+last addition, as in \cite[Algorithm 1 and Section 2]{abr}. Cycle choices
+can be arbitrary throughout; the guarantees hold even across different
+choices in the two runs.
+
+\newpage
+\section{A deviation that forces the second good}
+A stationary choice function $c$ assigns each nonempty set $S\subseteq N$
+a member $c(S)$, using only $S$. Use $c$ on the set of sources, including
+for the first good. A fixed priority list is the special case of taking
+the earliest member. The latter rule with final cleanup is Standard-E-C-E
+of Amanatidis, Birmpas and Reiffenh\"auser \cite{abr}.
+
+\begin{theorem}\label{main}
+For every stationary choice function, with or without final cleanup,
+$\rat=0$ if $n,m\ge 2$. For $n=1$ or $m\le 1$, $\rat=n$. Both conclusions also hold if all types and reports are restricted to binary vectors.
+\end{theorem}
+\begin{proof}
+The small cases are report independent. Otherwise put
+\[
+ h=c(N),\qquad p=c(N\setminus\set{h}).
+\]
+Give $p$ true value one for $g_2$ alone. She reports
+$b=(1,1,0,\ldots,0)$ instead. After $g_1$ goes to $h$, all edges
+point to $h$ because nobody envies an empty bundle. In particular
+$p\to h$, so there is no cycle and the source set is exactly
+$N\setminus\set{h}$. Thus $p$ gets $g_2$.
+
+From then on, while $p$ holds $g_2$, her bundle is worth at least one
+by her report and every other bundle is worth at most one. Ties do not give strict envy. She has no
+outgoing edge, so cannot participate in any rotation. Additions never
+remove goods. Inductively she keeps $g_2$, attaining her maximum
+possible true utility against every profile.
+
+For strict gain take all other reports zero. Under truth the graph is
+empty before the second addition, so $h$ gets $g_2$. Only $p$ can ever
+have outgoing edges, precluding cycles forever. Thus her utility
+increases from zero to one.
+\end{proof}
+
+\paragraph{Outgoing priority.}
+The same deviation works for Priority-E-C-E of \cite{abr}: first
+restrict to sources with outgoing edges if there are any, then use a
+fixed agent order. Take $h$ first and $p$ second in that order.
+Under the deviation $p$ is the earliest eligible source with an
+outgoing edge at step two. Under truth against zeros nobody has an
+edge then. The retention and strict-gain arguments are unchanged.
+
+\paragraph{Why the quantifiers matter.}
+Knowing an opponent's report in a profitable example is not the same
+as requiring that information to choose the deviation. Here the
+deviation attains the upper bound one for \emph{every} opponent profile.
+The zero profile is only a witness for the existential inequality.
+One can also give each opponent value one only for $g_2$: the first
+two selections are unchanged in each run, and after the second
+addition the holder of $g_2$ never envies anyone. Thus Theorem~\ref{main} does not require agents with identically zero values.
+
+\newpage
+\section{When the first recipient is specified separately}
+Lipton et al.\ allow an arbitrary first recipient. Fix this agent $h$
+independently of reports, and from step two on use a stationary $c$.
+Write $q=c(N)$ and $p=c(N\setminus\set{h})$.
+
+\begin{theorem}\label{separate}
+For $n,m\ge2$, with the pre-addition cleanup of \cite{lms},
+\[
+  \rat=\begin{cases}
+    n & m=2\text{ and }q=p,\\
+    0 & \text{otherwise}.
+  \end{cases}
+\]
+The formula also holds on the binary domain. With extra final cleanup we obtain both results outside the case $n=2$, $q=p$, $m\ge3$, for which we make no extension.
+\end{theorem}
+\begin{proof}
+If $q\ne p$, use the proof of Theorem~\ref{main}: the second good
+goes to $q$ under truth against zeros and to $p$ under the deviation.
+
+Suppose $q=p$. The first two goods necessarily go to $h$ and $p$,
+respectively, since the second source set is either $N$ or
+$N\setminus\set{h}$. For $m=2$ this is constant without final cleanup.
+With cleanup the only possible change is a swap if both strictly
+prefer it. A unilateral report cannot induce the other party to agree;
+conditional on that agreement, truth chooses a weakly preferred outcome.
+Empty agents cannot affect this swap. Thus the rule is truthful.
+
+For $m\ge3$ and $n\ge3$, take $s=c(N\setminus\set{h,p})$ with
+true value one for $g_3$ alone. Report $(1,1,1,0,\ldots,0)$.
+The first two singletons may swap, but only $h,p$ can hold them:
+empty bundles have no incoming edge. Agent $s$ envies both holders,
+so the third source set after cleanup is exactly $N\setminus\set{h,p}$.
+She gets $g_3$. The three goods are now in distinct bundles. They remain separate because rotations permute whole bundles and additions never merge them. Thus her reported value is one and no other bundle can be worth more; she keeps $g_3$. Under truth against zeros, $q=p$
+gets $g_3$ and no cycle is possible.
+
+Finally suppose $n=2$, $m\ge3$. Agent $h$ values only $g_m$ at one.
+Under truth she has no outgoing edge before the last addition.
+Hence $p$ is a source and wins that addition whether or not $h$ is
+also a source, since $c(N)=p$. There is no further step. Thus truth
+always gives zero. Report one on the last two goods and zero elsewhere.
+Against a zero opponent the graph remains empty until $p$ gets
+$g_{m-1}$ (step $m-1\ge2$). Now $h$ alone is a source and gets
+$g_m$. This argument concerns the direct recipient of the last good,
+not a possible subsequent trade.
+\end{proof}
+For example, with two goods and a priority list, choosing the first
+recipient below the top of the list gives degree $n$ rather than zero.
+Thus the unspecified algorithm alone need not have a unique degree.
+
+\newpage
+\section{Targeting the last good}
+\begin{proposition}
+With a fixed priority list from the start and $n,m\ge2$, a binary safe and profitable deviation also exists for an agent who values only the last good, under either cleanup convention.
+\end{proposition}
+\begin{proof}
+Number agents in order and put $r=\min(n,m)\ge2$. Agent $r$ values
+only $g_m$ at one but reports one on the last $r$ goods and zero
+elsewhere. Against zero reports, truth gives every good to agent one.
+Under the deviation any padding goods and the first suffix good go
+to agent one. Thereafter the suffix goods go successively to
+$2,\ldots,r$: each previous suffix recipient is envied by $r$
+and no other agent has outgoing edges. Thus the gain is strict.
+
+If $m\le n$, the deviation forces the win against every profile.
+Before step $t\le m$ exactly agents $1,\ldots,t-1$ hold singletons,
+by induction. All are envied by the still empty agent $m$, so the
+earliest source is $t$. Rotations preserve the set of nonempty
+holders. After receiving the last singleton, $m$ envies nobody
+even if others exchange singletons.
+
+If $m>n$, truth keeps agent $n$ empty. Before each addition she has
+no outgoing edge. The acyclic graph induced by the others has a
+source, which is also a source globally, so an earlier agent wins.
+An empty agent cannot join a rotation, even after the final addition.
+Thus zero is the truthful payoff for every profile, proving safety.
+\end{proof}
+For outgoing priority, agent two likewise values only the last good and reports one on just the last two. Under truth she is never selected: when edges
+exist, following predecessors from an edge finds a source with an
+outgoing edge; otherwise agent one wins. Against zeros the deviation
+makes her the only such source before the last addition, and no cycle can occur.
+
+\paragraph{Scope and verification.}
+The strategic analysis in \cite{abr} studies equilibria and guarantees
+for best responses; its Observation 2.3 also records the empty-bundle
+fact. We use neither equilibrium nor beliefs. We do not classify
+arbitrary history-dependent choices or require strictly positive types.
+This independent preprint was prepared with AI assistance in the
+reasoning, writing and checks. Lean 4 with Std checks local source,
+retention, priority, induction and payoff lemmas under explicit
+hypotheses, not the full allocation algorithm or theorems. Exact Python
+checks enumerate small profiles and legal rotations; they do not
+replace the proofs.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{abr} G. Amanatidis, G. Birmpas and R. Reiffenh\"auser.
+Envy Cycle Elimination with Strategic Agents: Best Responses and Fairness
+Guarantees. \url{https://arxiv.org/abs/2605.31253}, 2026.
+\bibitem{hst} E. Hartman, E. Segal-Halevi and B. Tao.
+It's Not All Black and White: Degree of Truthfulness for Risk-Avoiding
+Agents. EC 2025. Extended version: \url{https://arxiv.org/pdf/2502.18805v3}.
+\bibitem{lms} R. Lipton, E. Markakis, E. Mossel and A. Saberi.
+On Approximately Fair Allocations of Indivisible Goods. EC 2004,
+125--131. doi:10.1145/988772.988792.
+\end{thebibliography}
+\endgroup
+\end{document}
